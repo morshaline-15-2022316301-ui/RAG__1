@@ -52,12 +52,15 @@ def _mean(xs):
 def evaluate(retriever, queries, k=10):
     superseded = retriever.superseded
     per = defaultdict(lambda: defaultdict(list))
+    counts = defaultdict(int)
     misses = []
     t0 = time.perf_counter()
     for q in queries:
         ranked = [h["doc_id"] for h in retriever.search(q["query"], q.get("user_role", "student"), k=k)]
         rel = q["relevant"]
         slices = ("all", q.get("slice", "other"))
+        for s in slices:
+            counts[s] += 1
         if not rel:
             for s in slices:
                 per[s]["no_answer"].append(1.0 if not ranked else 0.0)
@@ -73,8 +76,10 @@ def evaluate(retriever, queries, k=10):
         if rec < 1:
             misses.append({"qid": q["qid"], "query": q["query"], "want": rel, "got": ranked[:3]})
     ms = (time.perf_counter() - t0) * 1000 / max(len(queries), 1)
-    by_slice = {s: {m: _mean(v) for m, v in d.items()} | {"n": max(len(v) for v in d.values())}
-                for s, d in per.items() if s != "all"}
+    by_slice = {
+        s: {m: _mean(v) for m, v in d.items()} | {"n": counts[s]}
+        for s, d in per.items() if s != "all"
+    }
     a = per["all"]
     return Result(_mean(a["recall"]), _mean(a["mrr"]), _mean(a["ndcg"]), _mean(a["no_answer"]),
                   _mean(a["stale"]), ms, len(queries), by_slice, misses)
