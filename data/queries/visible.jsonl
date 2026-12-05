@@ -48,3 +48,13 @@
 {"qid": "q048", "query": "convocation gown collection", "user_role": "student", "relevant": [], "slice": "no_answer"}
 {"qid": "q049", "query": "CSE 4115 midterm date", "user_role": "student", "relevant": ["IIT-2026-117"], "slice": "stale"}
 {"qid": "q050", "query": "BSSE semester fee amount", "user_role": "student", "relevant": ["IIT-2026-102"], "slice": "stale"}
+{"qid":"s001","query":"robotics club annual event registration","user_role":"student","relevant":["IIT-2026-153"],"slice":"english"}
+{"qid":"s002","query":"computer accessories quotation last date 8 December 2026","user_role":"student","relevant":["IIT-2026-182"],"slice":"english"}
+{"qid":"s003","query":"শীতকালীন সেমিস্টারের কোর্স নিবন্ধন কবে","user_role":"student","relevant":["IIT-2026-115"],"slice":"bangla"}
+{"qid":"s004","query":"course registration kobe shuru","user_role":"student","relevant":["IIT-2026-115"],"slice":"banglish"}
+{"qid":"s005","query":"makeup class on 3 December 2026","user_role":"student","relevant":["IIT-2026-165"],"slice":"date"}
+{"qid":"s006","query":"MSSE 605 teaching assistant apply by 6 December 2026","user_role":"student","relevant":["IIT-2026-145"],"slice":"course_code"}
+{"qid":"s007","query":"invigilation duty roster 5th semester","user_role":"faculty","relevant":["IIT-2026-113"],"slice":"permission"}
+{"qid":"s008","query":"রোবটিক্স ক্লাবের বার্ষিক অনুষ্ঠানে নিবন্ধন","user_role":"student","relevant":["IIT-2026-153"],"slice":"bangla→english"}
+{"qid":"s009","query":"swimming pool membership fee","user_role":"student","relevant":[],"slice":"no_answer"}
+{"qid":"s010","query":"research writing workshop 16 October 2026","user_role":"student","relevant":["IIT-2026-147"],"slice":"date"}
